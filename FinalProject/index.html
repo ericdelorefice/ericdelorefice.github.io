@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Blackbird ATLAS is the training site for AFROTC Det 605 cadets. See this week's plan, learn the form, and score your PFRA.">
+        <title>Home | Blackbird ATLAS</title>
+        <link rel="icon" href="images/favicon.ico">
+        <!-- reset goes first so my styles override it -->
+        <link rel="stylesheet" href="css/reset.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <header>
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="Blackbird ATLAS home" width="56" height="56">
+                <span class="site-name">Blackbird <span class="gold">ATLAS</span></span>
+            </a>
+            <button type="button" id="menu-btn" onclick="toggleMenu()">&#9776; Menu</button>
+            <nav id="main-nav">
+                <a href="index.html" class="current">Home</a>
+                <a href="about.html">About</a>
+                <a href="training.html">Training</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="hero">
+                <img src="images/hero.jpg" alt="Airmen in PT gear running in formation behind their squadron flag" width="1280" height="560">
+                <div class="hero-text">
+                    <h1>Blackbird ATLAS</h1>
+                    <p>Training plans, form tips and a PFRA calculator for the Screaming Blackbirds of Det 605.</p>
+                </div>
+            </div>
+
+            <section class="box cta">
+                <h2>See this week's plan</h2>
+                <p>Every workout for the week is in one table, so you can check it in a few seconds before PT.</p>
+                <a href="training.html#plan" class="button">This week's plan</a>
+            </section>
+
+            <section class="callout">
+                <h2>Next Det PT</h2>
+                <p>Monday and Thursday, 0600 to 0700 at Truist Stadium, NC A&amp;T. Bring water and be in formation on time.</p>
+            </section>
+
+            <section>
+                <h2>Before you head to the track</h2>
+                <div class="cards">
+                    <article class="card">
+                        <img src="images/card-plan.jpg" alt="Two airmen running laps on a track" width="800" height="450">
+                        <h3>This week's plan</h3>
+                        <p>Strength, cardio and rest days laid out by day, with today's row highlighted for you.</p>
+                        <a href="training.html#plan">View the plan &gt;</a>
+                    </article>
+                    <article class="card">
+                        <img src="images/form-hrpu.jpg" alt="Soldier doing a hand release push up with his hands off the ground" width="800" height="450">
+                        <h3>Form guide</h3>
+                        <p>Short cues for the hand release push up, sit up, plank and the 2 mile run.</p>
+                        <a href="training.html#form">Learn the form &gt;</a>
+                    </article>
+                    <article class="card">
+                        <img src="images/card-calc.jpg" alt="An evaluator counting an airman's push ups during a fitness assessment" width="800" height="450">
+                        <h3>PFRA calculator</h3>
+                        <p>Pick your gender and age group, enter your results, and see your score out of 100.</p>
+                        <a href="training.html#calculator">Score yourself &gt;</a>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-col">
+                <h2>Contact</h2>
+                <p>Questions about a workout? Use the <a href="contact.html">contact form</a> or find the PFO at Det PT.</p>
+                <p>Det 605: <a href="mailto:afrotc@ncat.edu">afrotc@ncat.edu</a> | <a href="tel:+13363347707">336-334-7707</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Links</h2>
+                <p class="footer-links">
+                    <a href="https://www.ncat.edu/provost/academic-affairs/rotc/air-force/index.php">Det 605</a>
+                    <a href="https://www.afrotc.com/">Air Force ROTC</a>
+                    <a href="https://www.af.mil/Fitness/">Air Force Fitness</a>
+                </p>
+            </div>
+            <p class="copyright">&copy; 2026 Blackbird ATLAS, made by Eric DelOrefice for CSC-1210. A student project, not an official Air Force or Det 605 site. Photos are U.S. Air Force and U.S. Army public domain photos unless noted, and their use does not imply Department of Defense endorsement.</p>
+        </footer>
+
+        <script src="js/script.js"></script>
+    </body>
+</html>

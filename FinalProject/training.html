@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="This week's Det 605 training plan, a PFRA score calculator, a form guide, alternate exercises, and nutrition and recovery tips.">
+        <title>Training | Blackbird ATLAS</title>
+        <link rel="icon" href="images/favicon.ico">
+        <!-- reset goes first so my styles override it -->
+        <link rel="stylesheet" href="css/reset.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <header>
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="Blackbird ATLAS home" width="56" height="56">
+                <span class="site-name">Blackbird <span class="gold">ATLAS</span></span>
+            </a>
+            <button type="button" id="menu-btn" onclick="toggleMenu()">&#9776; Menu</button>
+            <nav id="main-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="training.html" class="current">Training</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="page-title">
+                <h1>Training</h1>
+                <p>This week's plan, the PFRA calculator, the form guide, alternates, and recovery</p>
+            </div>
+
+            <p class="jump-links">
+                <a href="#plan">Weekly plan</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#form">Form guide</a>
+                <a href="#alternates">Alternates</a>
+                <a href="#recovery">Recovery</a>
+            </p>
+
+            <section class="callout" id="today">
+                <h2>Today's workout</h2>
+                <p id="today-text">Turn on JavaScript to see today's workout here.</p>
+            </section>
+
+            <section id="plan">
+                <h2>This week's plan</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Strength</th>
+                                <th>Cardio</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="day-1">
+                                <td>Monday</td>
+                                <td>Hand release push up ladder, 1 to 10 and back down</td>
+                                <td>Det PT: "Afterburner" 400 meter repeats in pace groups</td>
+                                <td>0600 at Truist Stadium. Water on the track.</td>
+                            </tr>
+                            <tr id="day-2">
+                                <td>Tuesday</td>
+                                <td>Push ups 5 x max, rows 4 x 12, plank 3 x max</td>
+                                <td>20 minute easy run</td>
+                                <td>Log the run on Strava.</td>
+                            </tr>
+                            <tr id="day-3">
+                                <td>Wednesday</td>
+                                <td>Mobility and stretching, 20 minutes</td>
+                                <td>20 to 30 minute walk</td>
+                                <td>Recovery day. Sleep in if you can.</td>
+                            </tr>
+                            <tr id="day-4">
+                                <td>Thursday</td>
+                                <td>Core circuit: sit ups, reverse crunches, plank</td>
+                                <td>Det PT: "Final Approach" 2 mile goal pace work</td>
+                                <td>0600 at Truist Stadium.</td>
+                            </tr>
+                            <tr id="day-5">
+                                <td>Friday</td>
+                                <td>Squats 4 x 10, lunges 3 x 12, step ups 3 x 10</td>
+                                <td>HAMR practice, 15 minutes</td>
+                                <td>Use the HAMR audio so the pace is right.</td>
+                            </tr>
+                            <tr id="day-6">
+                                <td>Saturday</td>
+                                <td>None</td>
+                                <td>Long easy run, 3 to 4 miles</td>
+                                <td>You should be able to talk the whole time.</td>
+                            </tr>
+                            <tr id="day-0">
+                                <td>Sunday</td>
+                                <td>None</td>
+                                <td>Rest</td>
+                                <td>Full rest. Plan your meals for the week.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="note">Today's row is highlighted in gold.</p>
+            </section>
+
+            <section id="calculator" class="calc">
+                <h2>PFRA score calculator</h2>
+                <p>Pick your gender and age group, pick an event for each part, then enter your results. Scores come from the official Air Force PFRA scoring charts.</p>
+                <div class="calc-grid">
+                    <form class="calc-form">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="gender">Gender</label>
+                                <select id="gender">
+                                    <option value="0">Male</option>
+                                    <option value="1">Female</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="age">Age group</label>
+                                <select id="age">
+                                    <option value="0">Under 25</option>
+                                    <option value="1">25 to 29</option>
+                                    <option value="2">30 to 34</option>
+                                    <option value="3">35 to 39</option>
+                                    <option value="4">40 to 44</option>
+                                    <option value="5">45 to 49</option>
+                                    <option value="6">50 to 54</option>
+                                    <option value="7">55 to 59</option>
+                                    <option value="8">60 and over</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="cardio-event">Cardio event</label>
+                                <select id="cardio-event">
+                                    <option value="run">2 mile run (min:sec)</option>
+                                    <option value="hamr">20 meter HAMR (shuttles)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="cardio-value">Cardio result</label>
+                                <input type="text" id="cardio-value" placeholder="16:30">
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="strength-event">Strength event</label>
+                                <select id="strength-event">
+                                    <option value="pushup">Push ups, 1 minute (reps)</option>
+                                    <option value="hrpu">Hand release push ups, 2 minutes (reps)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="strength-value">Strength result</label>
+                                <input type="number" id="strength-value" min="0" placeholder="45">
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="core-event">Core event</label>
+                                <select id="core-event">
+                                    <option value="situp">Sit ups, 1 minute (reps)</option>
+                                    <option value="clrc">Cross leg reverse crunch, 2 minutes (reps)</option>
+                                    <option value="plank">Forearm plank (min:sec)</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="core-value">Core result</label>
+                                <input type="text" id="core-value" placeholder="45">
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="waist">Waist (inches)</label>
+                                <input type="number" id="waist" min="0" step="0.5" placeholder="32">
+                            </div>
+                            <div class="field">
+                                <label for="height">Height (inches)</label>
+                                <input type="number" id="height" min="0" step="0.5" placeholder="70">
+                            </div>
+                        </div>
+
+                        <button type="button" class="button" onclick="calculatePFRA()">Calculate</button>
+                    </form>
+
+                    <div class="results">
+                        <h3>Results</h3>
+                        <table class="score-table">
+                            <tr>
+                                <th>Cardio</th>
+                                <td><span id="cardio-pts">--</span> / 50</td>
+                            </tr>
+                            <tr>
+                                <th>Waist to height</th>
+                                <td><span id="body-pts">--</span> / 20</td>
+                            </tr>
+                            <tr>
+                                <th>Strength</th>
+                                <td><span id="strength-pts">--</span> / 15</td>
+                            </tr>
+                            <tr>
+                                <th>Core</th>
+                                <td><span id="core-pts">--</span> / 15</td>
+                            </tr>
+                            <tr class="total-row">
+                                <th>Total</th>
+                                <td><span id="total-pts">--</span> / 100</td>
+                            </tr>
+                        </table>
+                        <p id="rating" class="rating">Enter your results and press Calculate.</p>
+                        <p id="calc-notes" class="note"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="form">
+                <h2>Form guide</h2>
+                <div class="cards two">
+                    <article class="card">
+                        <img src="images/form-hrpu.jpg" alt="Soldier at the bottom of a hand release push up with his hands lifted" width="800" height="450">
+                        <h3>Hand release push up</h3>
+                        <ul>
+                            <li>Chest all the way to the ground, then lift your hands off the floor.</li>
+                            <li>Keep your body in a straight line from head to heels.</li>
+                            <li>Lock your arms out at the top before the next rep.</li>
+                        </ul>
+                        <p class="credit">Photo: U.S. Army, public domain</p>
+                    </article>
+                    <article class="card">
+                        <img src="images/form-situp.jpg" alt="Cadets doing sit ups with partners holding their feet" width="800" height="450">
+                        <h3>Sit up</h3>
+                        <ul>
+                            <li>Fingers stay on the back of your head the whole time.</li>
+                            <li>Come up until your elbows touch your thighs.</li>
+                            <li>Shoulder blades touch the ground on the way down.</li>
+                        </ul>
+                        <p class="credit">Photo: U.S. Army, public domain</p>
+                    </article>
+                    <article class="card">
+                        <img src="images/form-run.jpg" alt="A group of soldiers finishing a two mile run" width="800" height="450">
+                        <h3>2 mile run pacing</h3>
+                        <ul>
+                            <li>Divide your goal time by 8 to get your 400 meter lap time.</li>
+                            <li>Run the first lap at goal pace, not faster.</li>
+                            <li>Save your kick for the last 400 meters.</li>
+                        </ul>
+                        <p class="credit">Photo: DVIDS, public domain</p>
+                    </article>
+                    <article class="card">
+                        <img src="images/form-plank.jpg" alt="Woman holding a forearm plank on a yoga mat" width="800" height="450">
+                        <h3>Forearm plank</h3>
+                        <ul>
+                            <li>Elbows right under your shoulders.</li>
+                            <li>Squeeze your glutes so your hips do not sag.</li>
+                            <li>Look at the floor and keep breathing.</li>
+                        </ul>
+                        <p class="credit">Photo: Wikimedia Commons, CC BY-SA 3.0</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="alternates">
+                <h2>Alternate exercises</h2>
+                <p>If an injury or a profile keeps you from a workout, swap in one of these and let the PFO know through the <a href="contact.html">contact form</a>.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Muscle group</th>
+                                <th>Primary</th>
+                                <th>Alternate 1</th>
+                                <th>Alternate 2</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Chest and triceps</td>
+                                <td>Push ups</td>
+                                <td>Incline push ups</td>
+                                <td>Dumbbell bench press</td>
+                            </tr>
+                            <tr>
+                                <td>Back</td>
+                                <td>Pull ups</td>
+                                <td>Lat pulldown</td>
+                                <td>Inverted rows</td>
+                            </tr>
+                            <tr>
+                                <td>Core</td>
+                                <td>Sit ups</td>
+                                <td>Cross leg reverse crunch</td>
+                                <td>Forearm plank</td>
+                            </tr>
+                            <tr>
+                                <td>Legs</td>
+                                <td>Squats</td>
+                                <td>Lunges</td>
+                                <td>Step ups</td>
+                            </tr>
+                            <tr>
+                                <td>Shoulders</td>
+                                <td>Overhead press</td>
+                                <td>Pike push ups</td>
+                                <td>Band pull aparts</td>
+                            </tr>
+                            <tr>
+                                <td>Cardio</td>
+                                <td>Running</td>
+                                <td>Bike</td>
+                                <td>Rowing machine</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="recovery">
+                <h2>Nutrition and recovery</h2>
+                <div class="tips">
+                    <article class="tip">
+                        <h3>Macros</h3>
+                        <p>Fill a quarter of your plate with protein, a quarter with carbs and half with vegetables. Eat a real meal after PT, not just a coffee.</p>
+                    </article>
+                    <article class="tip">
+                        <h3>Bloodwork</h3>
+                        <p>If you are always tired or your times keep getting worse, talk to a doctor about a checkup before you push harder.</p>
+                    </article>
+                    <article class="tip">
+                        <h3>Recovery</h3>
+                        <p>Aim for 7 to 9 hours of sleep, drink water all day, and take your rest days seriously. That is when you actually get stronger.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-col">
+                <h2>Contact</h2>
+                <p>Questions about a workout? Use the <a href="contact.html">contact form</a> or find the PFO at Det PT.</p>
+                <p>Det 605: <a href="mailto:afrotc@ncat.edu">afrotc@ncat.edu</a> | <a href="tel:+13363347707">336-334-7707</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Links</h2>
+                <p class="footer-links">
+                    <a href="https://www.ncat.edu/provost/academic-affairs/rotc/air-force/index.php">Det 605</a>
+                    <a href="https://www.afrotc.com/">Air Force ROTC</a>
+                    <a href="https://www.af.mil/Fitness/">Air Force Fitness</a>
+                </p>
+            </div>
+            <p class="copyright">&copy; 2026 Blackbird ATLAS, made by Eric DelOrefice for CSC-1210. A student project, not an official Air Force or Det 605 site. Photos are U.S. Air Force and U.S. Army public domain photos unless noted, and their use does not imply Department of Defense endorsement.</p>
+        </footer>
+
+        <script src="js/script.js"></script>
+        <script src="js/pfra.js"></script>
+    </body>
+</html>

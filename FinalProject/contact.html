@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Request an alternate exercise or get in touch with the Det 605 PFO. Det PT meets at Truist Stadium, NC A&amp;T.">
+        <title>Contact | Blackbird ATLAS</title>
+        <link rel="icon" href="images/favicon.ico">
+        <!-- reset goes first so my styles override it -->
+        <link rel="stylesheet" href="css/reset.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <header>
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="Blackbird ATLAS home" width="56" height="56">
+                <span class="site-name">Blackbird <span class="gold">ATLAS</span></span>
+            </a>
+            <button type="button" id="menu-btn" onclick="toggleMenu()">&#9776; Menu</button>
+            <nav id="main-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="training.html">Training</a>
+                <a href="contact.html" class="current">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="page-title">
+                <h1>Contact</h1>
+                <p>Request an alternate exercise or reach the PFO</p>
+            </div>
+
+            <div class="contact-grid">
+                <form class="contact-form">
+                    <fieldset>
+                        <legend>Request an alternate exercise</legend>
+                        <p class="note">Fields with a <span class="req" aria-hidden="true">*</span> are required.</p>
+
+                        <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+                        <input type="text" id="name" name="name" required>
+
+                        <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" required>
+
+                        <label for="as-year">AS year <span class="req" aria-hidden="true">*</span></label>
+                        <select id="as-year" name="as-year" required>
+                            <option value="">Choose one</option>
+                            <option>AS100</option>
+                            <option>AS200</option>
+                            <option>AS250</option>
+                            <option>AS300</option>
+                            <option>AS400</option>
+                            <option>AS700</option>
+                        </select>
+
+                        <label for="day">Workout day</label>
+                        <select id="day" name="day">
+                            <option>Monday</option>
+                            <option>Tuesday</option>
+                            <option>Wednesday</option>
+                            <option>Thursday</option>
+                            <option>Friday</option>
+                            <option>Saturday</option>
+                            <option>Sunday</option>
+                        </select>
+
+                        <label for="exercise">Exercise to swap</label>
+                        <input type="text" id="exercise" name="exercise" placeholder="Example: 400 meter repeats">
+
+                        <label for="reason">What limits you <span class="req" aria-hidden="true">*</span></label>
+                        <textarea id="reason" name="reason" rows="5" required></textarea>
+
+                        <button type="submit" class="button">Send request</button>
+                    </fieldset>
+                </form>
+
+                <div class="contact-side">
+                    <section class="box">
+                        <h2>Contact the PFO</h2>
+                        <p>The Physical Fitness Officer plans Det PT and handles alternate exercise requests. Use the form, or find the PFO at the track before PT starts.</p>
+                        <p>For anything else about the detachment, email <a href="mailto:afrotc@ncat.edu">afrotc@ncat.edu</a> or call <a href="tel:+13363347707">336-334-7707</a>.</p>
+                    </section>
+                    <section class="box">
+                        <h2>Where we meet</h2>
+                        <p>Truist Stadium, North Carolina A&amp;T, Greensboro. Det PT is Monday and Thursday from 0600 to 0700.</p>
+                        <img src="images/track.jpg" alt="Airmen warming up on a lit track at sunset" width="900" height="600">
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-col">
+                <h2>Contact</h2>
+                <p>Questions about a workout? Use the <a href="contact.html">contact form</a> or find the PFO at Det PT.</p>
+                <p>Det 605: <a href="mailto:afrotc@ncat.edu">afrotc@ncat.edu</a> | <a href="tel:+13363347707">336-334-7707</a></p>
+            </div>
+            <div class="footer-col">
+                <h2>Links</h2>
+                <p class="footer-links">
+                    <a href="https://www.ncat.edu/provost/academic-affairs/rotc/air-force/index.php">Det 605</a>
+                    <a href="https://www.afrotc.com/">Air Force ROTC</a>
+                    <a href="https://www.af.mil/Fitness/">Air Force Fitness</a>
+                </p>
+            </div>
+            <p class="copyright">&copy; 2026 Blackbird ATLAS, made by Eric DelOrefice for CSC-1210. A student project, not an official Air Force or Det 605 site. Photos are U.S. Air Force and U.S. Army public domain photos unless noted, and their use does not imply Department of Defense endorsement.</p>
+        </footer>
+
+        <script src="js/script.js"></script>
+    </body>
+</html>
