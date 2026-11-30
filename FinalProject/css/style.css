@@ -1,0 +1,682 @@
+/* MY STYLES */
+/* Eric DelOrefice - CSC 1210 Final Project - Blackbird ATLAS */
+/* The reset styles are in reset.css, linked before this file */
+/* Mobile first: the base styles are for phones, then the media
+   queries at the bottom add more as the screen gets wider */
+
+/* Palette (from the Det 605 patch)
+   blue     #3a57a2
+   gold     #d4af37
+   green    #72bc5c
+   red      #c62d25
+   charcoal #0a0f1e
+   white    #ffffff */
+
+
+/* ---- page layout ---- */
+
+body {
+    font-family: "Barlow", Arial, sans-serif;
+    font-size: 12pt;
+    color: #0a0f1e;
+    background-color: #eef1f7;
+
+    /* header, main and footer stack in one column */
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    /* minmax(0, 1fr) stops the wide tables from stretching the page on phones */
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: 30pt;
+}
+
+h2 {
+    font-size: 20pt;
+    margin-bottom: 10px;
+}
+
+h3 {
+    font-size: 15pt;
+    margin-bottom: 6px;
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+a {
+    color: #3a57a2;
+}
+
+
+/* ---- header and nav ---- */
+
+header {
+    background-color: #3a57a2;
+    border-bottom: 6px solid #d4af37;
+    padding: 10px 15px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-link img {
+    border-radius: 10px;
+}
+
+.site-name {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-weight: 800;
+    font-size: 20pt;
+    color: white;
+    text-transform: uppercase;
+}
+
+.gold {
+    color: #d4af37;
+}
+
+/* the menu button only shows on phones */
+#menu-btn {
+    background-color: #0a0f1e;
+    color: white;
+    border: 2px solid #d4af37;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* on phones the nav starts hidden, the menu button shows it */
+nav {
+    display: none;
+    width: 100%;
+}
+
+nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13pt;
+    padding: 10px;
+    border-top: 1px solid #5a74b8;
+    transition: background-color 0.3s;
+}
+
+nav a:hover,
+nav a:focus {
+    background-color: #0a0f1e;
+}
+
+/* the current page gets a gold bar instead of gold text,
+   because gold text on the blue only passes contrast at big sizes */
+nav a.current {
+    border-left: 6px solid #d4af37;
+}
+
+
+/* ---- main ---- */
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 15px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+}
+
+.page-title p {
+    color: #4a5163;
+}
+
+img {
+    height: auto;
+}
+
+/* boxes, callouts and buttons */
+.box {
+    background-color: white;
+    padding: 20px;
+    border-radius: 4px;
+    border: 1px solid #c9cfdc;
+}
+
+.callout {
+    background-color: #faf3d9;
+    border-left: 8px solid #d4af37;
+    padding: 15px 20px;
+    border-radius: 4px;
+}
+
+.button {
+    display: inline-block;
+    background-color: #d4af37;
+    color: #0a0f1e;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button:hover,
+.button:focus {
+    background-color: #e8c862;
+}
+
+.note {
+    font-size: 10pt;
+    color: #4a5163;
+    font-style: italic;
+}
+
+
+/* ---- home hero ---- */
+
+.hero {
+    display: grid;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* the image and the text sit in the same grid cell so the text goes on top */
+.hero img,
+.hero-text {
+    grid-row: 1;
+    grid-column: 1;
+}
+
+.hero img {
+    width: 100%;
+    min-height: 220px;
+    object-fit: cover;
+}
+
+.hero-text {
+    /* sits in the bottom left so it does not cover the runners */
+    align-self: end;
+    padding: 20px;
+    color: white;
+    max-width: 560px;
+    /* dark see through box so the white text passes contrast on any part of the image */
+    background-color: rgba(10, 15, 30, 0.75);
+    margin: 15px;
+    border-radius: 4px;
+}
+
+.hero-text h1 {
+    text-transform: uppercase;
+}
+
+
+/* ---- cards ---- */
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 4px;
+    border: 1px solid #c9cfdc;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.card img {
+    width: 100%;
+    /* keeps every card picture the same short height so the cards line up */
+    height: 180px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 15px 15px 0px 15px;
+}
+
+.card p,
+.card ul {
+    padding: 0px 15px;
+}
+
+.card ul {
+    padding-left: 35px;
+    margin-bottom: 10px;
+}
+
+.card li {
+    margin-bottom: 4px;
+}
+
+/* pushes the link to the bottom of the card */
+.card a {
+    margin-top: auto;
+    padding: 0px 15px 15px 15px;
+    font-weight: 600;
+}
+
+.credit {
+    font-size: 9pt;
+    color: #4a5163;
+    margin-top: auto;
+}
+
+
+/* ---- about ---- */
+
+.two-col {
+    display: grid;
+    gap: 20px;
+}
+
+/* the four scored parts, each one gets its own color from the patch */
+.parts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.part {
+    background-color: white;
+    border: 1px solid #c9cfdc;
+    border-top: 8px solid #3a57a2;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.part.comp {
+    border-top-color: #d4af37;
+}
+
+.part.strength {
+    border-top-color: #c62d25;
+}
+
+.part.core {
+    border-top-color: #72bc5c;
+}
+
+.points {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 16pt;
+    color: #3a57a2;
+}
+
+.part a {
+    margin-top: auto;
+    font-weight: 600;
+}
+
+/* nutrition and recovery tips, simple text boxes with a gold rule on the left */
+.tips {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.tip {
+    background-color: white;
+    border-left: 6px solid #d4af37;
+    padding: 15px 20px;
+}
+
+.patch {
+    width: 100%;
+    max-width: 300px;
+    justify-self: center;
+}
+
+
+/* ---- training ---- */
+
+.jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.jump-links a {
+    border: 2px solid #3a57a2;
+    border-radius: 4px;
+    padding: 6px 14px;
+    text-decoration: none;
+    font-weight: 600;
+    background-color: white;
+}
+
+/* tables scroll sideways on small phones instead of breaking the page */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    min-width: 560px;
+}
+
+th,
+td {
+    border: 1px solid #c9cfdc;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+thead th {
+    background-color: #3a57a2;
+    color: white;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f5f7fb;
+}
+
+/* calculator */
+.calc {
+    background-color: white;
+    padding: 20px;
+    border-radius: 4px;
+    border-top: 6px solid #72bc5c;
+    border: 1px solid #c9cfdc;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+.field-row {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #8a93a8;
+    border-radius: 6px;
+    background-color: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid #d4af37;
+}
+
+.results {
+    border: 2px dashed #8a93a8;
+    border-radius: 4px;
+    padding: 15px;
+    align-self: start;
+}
+
+.score-table {
+    min-width: 0;
+}
+
+.score-table th {
+    background-color: white;
+    color: #0a0f1e;
+    font-weight: 400;
+}
+
+.score-table td {
+    text-align: right;
+    font-weight: 600;
+}
+
+.total-row th,
+.total-row td {
+    font-weight: 600;
+    border-top: 3px solid #0a0f1e;
+}
+
+.rating {
+    margin-top: 12px;
+    font-weight: 600;
+    font-size: 14pt;
+}
+
+
+/* ---- contact ---- */
+
+.contact-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.contact-side {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+}
+
+.contact-side img {
+    width: 100%;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+fieldset {
+    background-color: white;
+    border: 2px dashed #8a93a8;
+    border-radius: 4px;
+    padding: 20px;
+}
+
+legend {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 18pt;
+    padding: 0px 8px;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0px 4px 0px;
+}
+
+.contact-form .button {
+    margin-top: 18px;
+}
+
+.req {
+    color: #c62d25;
+}
+
+
+/* ---- footer ---- */
+
+footer {
+    background-color: #0a0f1e;
+    color: white;
+    padding: 25px 15px;
+
+    display: grid;
+    gap: 15px;
+}
+
+footer h2 {
+    font-size: 15pt;
+    color: #d4af37;
+    margin-bottom: 6px;
+}
+
+footer a {
+    color: #d4af37;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.copyright {
+    font-size: 10pt;
+    border-top: 1px solid #2c3550;
+    padding-top: 12px;
+    margin-bottom: 0px;
+}
+
+
+/* ---- TABLET, 601px and wider ---- */
+
+@media (min-width: 601px) {
+    h1 {
+        font-size: 36pt;
+    }
+
+    /* the menu button goes away and the links sit in one row */
+    #menu-btn {
+        display: none;
+    }
+
+    /* !important beats the inline style the menu button leaves behind,
+       so the nav always shows on tablet and desktop */
+    nav {
+        display: flex !important;
+        width: auto;
+        gap: 5px;
+    }
+
+    nav a {
+        border-top: none;
+        border-bottom: 3px solid transparent;
+        padding: 8px 12px;
+    }
+
+    nav a.current {
+        border-left: none;
+    }
+
+    nav a.current {
+        border-bottom-color: #d4af37;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .parts {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tips {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .two-col {
+        grid-template-columns: 2fr 1fr;
+        align-items: center;
+    }
+
+    .field-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 3fr 2fr;
+    }
+
+    .hero-text {
+        padding: 40px;
+    }
+
+    footer {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .copyright {
+        grid-column: 1 / 3;
+    }
+}
+
+
+/* ---- DESKTOP, 1024px and wider ---- */
+
+@media (min-width: 1024px) {
+    h1 {
+        font-size: 42pt;
+    }
+
+    header {
+        padding: 12px 40px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .parts {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    .cards.two {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cards.two img {
+        height: 260px;
+    }
+
+    .calc-grid {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    .hero-text {
+        padding: 60px;
+    }
+
+    .hero-text p {
+        font-size: 14pt;
+    }
+
+    footer {
+        padding: 30px 40px;
+    }
+}
