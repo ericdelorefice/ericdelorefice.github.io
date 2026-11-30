@@ -556,6 +556,19 @@ footer a {
     gap: 15px;
 }
 
+.social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* icon and word sit next to each other in each social link */
+.social a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .copyright {
     font-size: 10pt;
     border-top: 1px solid #2c3550;
@@ -678,5 +691,10 @@ footer a {
 
     footer {
         padding: 30px 40px;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .copyright {
+        grid-column: 1 / 4;
     }
 }
