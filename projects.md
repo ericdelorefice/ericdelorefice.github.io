@@ -45,9 +45,9 @@ Coursework from CSC-1210 Web Site Development at High Point University, Fall 202
 </div>
 
 <div class="project-card">
-<h3>Business / Org Website</h3>
-<p>The final project. Phase I, choosing the business, is submitted. Phases 2 and 3 are due 11/16, and the site will be linked here once it is built.</p>
-<span class="tag">In progress</span>
+<h3><a href="/FinalProject/" target="_blank">Final Project</a></h3>
+<p>Blackbird ATLAS, the business / organization website for AFROTC Det 605. Four pages built mobile first with Grid and Flexbox, a menu button on phones, a weekly plan that highlights today, a contact form, and a PFRA score calculator for every age group and both genders.</p>
+<span class="tag">HTML5</span><span class="tag">Grid</span><span class="tag">Flexbox</span><span class="tag">JavaScript</span>
 </div>
 
 </div>
