@@ -297,6 +297,29 @@ img {
     gap: 20px;
 }
 
+/* real Det 605 photos on the About page, side by side on bigger screens */
+.photo-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.photo-row figure {
+    margin: 0;
+    background-color: white;
+    border: 1px solid #c9cfdc;
+}
+
+.photo-row img {
+    width: 100%;
+}
+
+figcaption {
+    font-size: 10pt;
+    color: #4a5163;
+    padding: 8px 12px;
+}
+
 /* the four scored parts, each one gets its own color from the patch */
 .parts {
     display: grid;
@@ -616,6 +639,10 @@ footer a {
     }
 
     .parts {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .photo-row {
         grid-template-columns: 1fr 1fr;
     }
 
